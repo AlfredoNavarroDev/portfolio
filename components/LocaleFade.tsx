@@ -1,24 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { LOCALE_FADE_MS, useLanguage } from "@/lib/i18n/LanguageContext";
 
+// The actual locale swap is orchestrated by LanguageContext: it flips
+// `isTransitioning` on immediately, waits LOCALE_FADE_MS (matching the CSS
+// transition below) while this fades to opacity 0, then swaps `dict` and
+// flips `isTransitioning` back off so this fades back in. Under
+// prefers-reduced-motion, LanguageContext never sets isTransitioning, so
+// this stays at opacity 1 and the swap is instant.
 export function LocaleFade({ children }: { children: ReactNode }) {
-  const { locale } = useLanguage();
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    setVisible(false);
-    const id = setTimeout(() => setVisible(true), 10);
-    return () => clearTimeout(id);
-  }, [locale]);
+  const { isTransitioning } = useLanguage();
 
   return (
     <div
       style={{
-        opacity: visible ? 1 : 0,
-        transition: "opacity 180ms ease-out",
+        opacity: isTransitioning ? 0 : 1,
+        transition: `opacity ${LOCALE_FADE_MS}ms ease-out`,
       }}
     >
       {children}
