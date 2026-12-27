@@ -47,6 +47,26 @@ export default function RootLayout({
       lang="es"
       className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
+      <head>
+        {/*
+          Runs before hydration so the hero never flashes fully visible on a
+          slow connection. GSAP's own .from() tween in Hero.tsx overrides
+          this the instant it runs; this class is a one-shot pre-hide hint,
+          not something Hero.tsx ever needs to remove. If JS never loads (or
+          hydration is very slow), the class is never removed either — but
+          the CSS rule that reads it only applies under
+          prefers-reduced-motion: no-preference, and even then the hero
+          markup is still present, just invisible, so nothing is lost
+          structurally for a no-JS visitor beyond the animation itself.
+        */}
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js-hero-pending');",
+          }}
+        />
+      </head>
       <body className="font-sans bg-bg text-text">
         <PersonJsonLd />
         <LanguageProvider>{children}</LanguageProvider>

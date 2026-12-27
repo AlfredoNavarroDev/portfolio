@@ -43,3 +43,21 @@ html {
     transform: none !important;
   }
 }
+
+/*
+ * Pre-hide the hero before GSAP hydrates, so slow connections never show
+ * it fully visible then blank then animating back in. `js-hero-pending` is
+ * added by a blocking inline script in app/layout.tsx before hydration; it
+ * is a one-shot hint that nothing ever removes. Gating on
+ * prefers-reduced-motion: no-preference means the reduced-motion path
+ * (immediate full visibility, see Hero.tsx) is never affected, and a
+ * no-JS visitor (where the class is never added in the first place) never
+ * sees a blank hero either.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-hero-pending .hero-name,
+  html.js-hero-pending .hero-subtitle,
+  html.js-hero-pending .hero-cta {
+    opacity: 0;
+  }
+}
