@@ -736,8 +736,8 @@ git commit -m "feat: add bilingual dictionary, language context, and locale fade
 - Modify: `app/page.tsx`
 
 **Interfaces:**
-- Consumes: `useLanguage()` from Task 3.
-- Produces: `<SiteHeader />`, rendered once at the top of the page by `app/page.tsx`.
+- Consumes: `useLanguage()` and `LocaleFade` from Task 3.
+- Produces: `<SiteHeader />`, rendered once at the top of the page by `app/page.tsx`. Wires `LocaleFade` (created in Task 3, unused until now) around all content below the header.
 
 - [ ] **Step 1: Write `components/LanguageToggle.tsx`**
 
@@ -808,16 +808,21 @@ export function SiteHeader() {
 
 ```tsx
 import { SiteHeader } from "@/components/SiteHeader";
+import { LocaleFade } from "@/components/LocaleFade";
 
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>Portfolio scaffold OK</main>
+      <LocaleFade>
+        <main>Portfolio scaffold OK</main>
+      </LocaleFade>
     </>
   );
 }
 ```
+
+> Note: `LocaleFade` (from Task 3) wraps every section below the header from here on. Every later task's `app/page.tsx` snippet in this plan keeps that wrapper in place; it is the one piece of plumbing the spec's "crossfade de texto" requirement depends on, and it has no other integration point in this plan.
 
 - [ ] **Step 4: Verify the build**
 
@@ -903,15 +908,18 @@ export function Hero() {
 
 ```tsx
 import { SiteHeader } from "@/components/SiteHeader";
+import { LocaleFade } from "@/components/LocaleFade";
 import { Hero } from "@/components/Hero";
 
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
-        <Hero />
-      </main>
+      <LocaleFade>
+        <main>
+          <Hero />
+        </main>
+      </LocaleFade>
     </>
   );
 }
@@ -1103,6 +1111,7 @@ export function ProjectsSection() {
 
 ```tsx
 import { SiteHeader } from "@/components/SiteHeader";
+import { LocaleFade } from "@/components/LocaleFade";
 import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/ProjectsSection";
 
@@ -1110,10 +1119,12 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
-        <Hero />
-        <ProjectsSection />
-      </main>
+      <LocaleFade>
+        <main>
+          <Hero />
+          <ProjectsSection />
+        </main>
+      </LocaleFade>
     </>
   );
 }
@@ -1183,6 +1194,7 @@ export function ServicesSection() {
 
 ```tsx
 import { SiteHeader } from "@/components/SiteHeader";
+import { LocaleFade } from "@/components/LocaleFade";
 import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -1191,11 +1203,13 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
-        <Hero />
-        <ProjectsSection />
-        <ServicesSection />
-      </main>
+      <LocaleFade>
+        <main>
+          <Hero />
+          <ProjectsSection />
+          <ServicesSection />
+        </main>
+      </LocaleFade>
     </>
   );
 }
@@ -1297,6 +1311,7 @@ export function ContactSection() {
 
 ```tsx
 import { SiteHeader } from "@/components/SiteHeader";
+import { LocaleFade } from "@/components/LocaleFade";
 import { Hero } from "@/components/Hero";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -1306,12 +1321,14 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
-        <Hero />
-        <ProjectsSection />
-        <ServicesSection />
-        <ContactSection />
-      </main>
+      <LocaleFade>
+        <main>
+          <Hero />
+          <ProjectsSection />
+          <ServicesSection />
+          <ContactSection />
+        </main>
+      </LocaleFade>
     </>
   );
 }
