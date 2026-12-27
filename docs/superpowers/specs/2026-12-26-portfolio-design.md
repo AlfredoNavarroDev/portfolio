@@ -48,6 +48,13 @@ Minimalista / editorial: mucho espacio en blanco, tipografía con contraste fuer
 - No formulario de contacto ni envío de correos (decisión explícita: solo botones directos).
 - No testing automatizado más allá de verificación visual manual — es un sitio estático de contenido, no lógica de negocio.
 
+## Skills a usar en la implementación
+
+- **`design-taste-frontend`** (primaria): preset "Portfolio (Developer)" → `DESIGN_VARIANCE: 6, MOTION_INTENSITY: 5, VISUAL_DENSITY: 4`. Aplica su checklist anti-slop completo (sin em-dash, sin Inter por defecto, contraste de botones, hero dentro del viewport, etc.) antes de dar el sitio por terminado.
+- **`minimalist-ui`**: fuente del lenguaje visual (paleta monocromática cálida, mezcla serif/sans, specs de cards/tags/botones) que alimenta el "brief inference" de `design-taste-frontend`.
+- **`nextjs-seo`**: metadata por página, JSON-LD (`Person`, posiblemente `CreativeWork` por proyecto), sitemap, robots, y política de crawlers de IA (GEO) — mismo patrón ya aplicado con éxito en TechStore.
+- `frontend-design` evaluada y descartada por redundante frente a `design-taste-frontend` para este caso.
+
 ## Pendiente de confirmar durante la implementación
 
 - Nombre exacto del subdominio de Vercel (se asigna automáticamente al primer deploy, basado en el nombre del repo `portfolio`).
