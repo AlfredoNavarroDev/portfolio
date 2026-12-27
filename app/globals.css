@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+@theme {
+  --color-bg: #fbfbfa;
+  --color-surface: #ffffff;
+  --color-border: #eaeaea;
+  --color-text: #171412;
+  --color-text-secondary: #78716c;
+  --color-accent: #c2591c;
+  --color-accent-contrast: #ffffff;
+
+  --radius-base: 12px;
+  --radius-pill: 9999px;
+
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
