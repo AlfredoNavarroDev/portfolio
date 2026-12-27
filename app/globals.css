@@ -6,7 +6,7 @@
   --color-border: #eaeaea;
   --color-text: #171412;
   --color-text-secondary: #78716c;
-  --color-accent: #c2591c;
+  --color-accent: #a84a14;
   --color-accent-contrast: #ffffff;
 
   --radius-base: 12px;
@@ -20,6 +20,16 @@
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 :focus-visible {
