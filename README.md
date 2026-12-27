@@ -1,4 +1,4 @@
-# Alfredo Navarro Tejeda — Portfolio
+# Alfredo Navarro Tejeda, Portfolio
 
 Bilingual (Spanish/English) personal portfolio site for Alfredo Navarro Tejeda, a backend/full stack junior developer. Showcases real projects, a services summary, and contact links for freelance work and junior/internship roles.
 
@@ -10,4 +10,4 @@ Bilingual (Spanish/English) personal portfolio site for Alfredo Navarro Tejeda, 
 - [Phosphor Icons](https://phosphoricons.com/) (`@phosphor-icons/react`)
 - Next.js `ImageResponse` for the favicon and Open Graph image
 
-**Live:** _deployed in the next step_
+**Live:** https://portfolio-alfredonavarrodevs-projects.vercel.app
