@@ -42,6 +42,17 @@ Sin librería de i18n externa (next-intl, etc. serían overkill para 4 secciones
 
 Minimalista / editorial: mucho espacio en blanco, tipografía con contraste fuerte (un display font + uno de texto), paleta sobria (1-2 colores de acento sobre neutros), sin gradientes pesados ni sombras decorativas. Se sigue la guía de diseño de interfaces (`frontend-design` / `web-design-guidelines`) al implementar.
 
+## Animación e interacción
+
+Revisado con `emil-design-eng` (filosofía de design engineering de Emil Kowalski). Reglas concretas, no solo "MOTION_INTENSITY: 5" abstracto:
+
+- **Entrada de las cards de Proyectos**: fade + `translateY(8-12px)`, stagger de 30-80ms entre cards, disparado por `IntersectionObserver` (o `whileInView` de Motion) con `{ once: true }` — nunca `window.addEventListener('scroll')`.
+- **Botones de contacto (email, WhatsApp, LinkedIn) y CTAs**: `transform: scale(0.97)` en `:active`, transición solo sobre `transform`/`opacity`, 150-200ms, `ease-out`. Son las acciones de conversión de la página — deben sentirse respondidas al toque.
+- **Toggle de idioma ES/EN**: crossfade de texto (~150-200ms, `ease-out`), nunca swap instantáneo. Cuidado con el largo distinto del texto en cada idioma — reservar espacio o animar altura para evitar salto brusco de layout.
+- **Hover en cards de proyecto**: elevación sutil de sombra, pero SOLO detrás de `@media (hover: hover) and (pointer: fine)` — evita hover "pegado" en celular/touch.
+- **`prefers-reduced-motion`**: bajo esa preferencia, cero animación de movimiento (nada de `translateY` ni stagger) — solo transición de opacidad si acaso. Explícito acá, no asumido solo porque `design-taste-frontend` ya lo menciona en general.
+- Duración máxima de cualquier animación de UI: 300ms (excepto el scroll suave al hacer clic en "Ver proyectos" desde el hero, que puede ser más largo al ser una transición de navegación, no una micro-interacción).
+
 ## Fuera de alcance explícito
 
 - No analytics, no CMS, no panel de administración de contenido (el contenido se edita directamente en el código).
