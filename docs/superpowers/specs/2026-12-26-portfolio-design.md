@@ -8,8 +8,8 @@ Página web personal, de una sola vista (one-page), que sirva como portafolio pa
 
 - Sitio 100% estático, sin backend, sin base de datos, sin formulario de contacto (contacto vía botones directos: email, WhatsApp, LinkedIn).
 - Bilingüe: toggle ES/EN, mismo contenido en ambos idiomas.
-- Cuatro proyectos destacados: TechStore, SmashZone, Cotizador, Ganamás (los mismos que ya están en el CV, para mantener consistencia entre todo el material de búsqueda de empleo/freelance).
-- Fuera de alcance: Guru Tech Store (confidencial, repo dado de baja), Coffee Vibes (no incluido, decisión explícita del usuario), CVProject/AOI (confidencial, nunca mencionar), FreeCell (no público todavía).
+- Cinco proyectos destacados: Guru Tech Store (tesis), TechStore, SmashZone, Cotizador, Ganamás — los mismos 5 que ya están en el CV, para mantener consistencia entre todo el material de búsqueda de empleo/freelance. (Corrección 2026-12-26: la primera versión de este spec había omitido Guru Tech Store por error.)
+- Fuera de alcance: Coffee Vibes (no incluido, decisión explícita del usuario), CVProject/AOI (confidencial, nunca mencionar), FreeCell (no público todavía).
 
 ## Stack técnico
 
@@ -22,6 +22,7 @@ Página web personal, de una sola vista (one-page), que sirva como portafolio pa
 
 1. **Hero** — nombre completo, título profesional ("Desarrollador Backend / Full Stack Jr."), botón de scroll a "Proyectos", botones de contacto directo (email, WhatsApp, LinkedIn).
 2. **Proyectos** — grid de cards, una por proyecto:
+   - **Guru Tech Store** (proyecto de tesis, va primero): descripción (brief sección 4.1), stack (NestJS, Next.js, PostgreSQL, OpenAI). Sin link de demo ni de repo — código privado de una empresa real, repo dado de baja a propósito. En vez de link externo: nota "Proyecto privado (empresa real)" + botón "Pídeme una demo" que hace scroll/ancla a la sección Contacto. Nunca buscar ni enlazar ningún repo de guru-tech-store.
    - TechStore: descripción (ver `LINKEDIN_BRIEF.md` sección 4.4), stack (NestJS, Next.js, PostgreSQL, Stripe, Resend), link a demo en vivo (`https://tech-store-lemon-theta.vercel.app/`) y al repo (`github.com/AlfredoNavarroDev/TechStore`).
    - SmashZone: descripción (brief sección 4.2), stack (.NET 10, React, SQL Server, Culqi), link al repo (`github.com/AlfredoNavarroDev/smashzone`). Sin demo en vivo.
    - Cotizador: descripción (brief sección 4.5), stack (Spring Boot, Next.js, PostgreSQL, Docker), link al repo (`github.com/AlfredoNavarroDev/cotizaciones`). Sin demo en vivo.
