@@ -28,7 +28,6 @@ export function ProjectCard({ project, labels }: ProjectCardProps) {
         />
       ) : (
         <div
-          aria-hidden="true"
           className="flex h-48 w-full items-center justify-center bg-bg font-mono text-xs uppercase tracking-wide text-text-secondary"
         >
           {labels.privateLabel}
