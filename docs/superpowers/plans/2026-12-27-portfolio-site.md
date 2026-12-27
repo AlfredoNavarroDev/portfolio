@@ -131,9 +131,12 @@ const config = {
 export default config;
 ```
 
-- [ ] **Step 5: Write `.gitignore`**
+- [ ] **Step 5: Update `.gitignore`**
+
+A `.gitignore` already exists at the repo root (it ignores `.worktrees`, used by the git worktree this task runs in). Add the Next.js entries to it rather than overwriting it, so the final file has both:
 
 ```
+.worktrees
 node_modules
 .next
 out
