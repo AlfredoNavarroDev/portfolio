@@ -41,7 +41,7 @@ Capturas reales ya tomadas y guardadas en `public/images/projects/<slug>/` (ver 
 
 - `techstore/01-catalogo.png`, `02-producto.png`, `03-carrito.png` — capturadas del sitio en vivo, sesión de visitante (sin cuenta logueada).
 - `smashzone/01-hero.png`, `02-camaras.png`, `03-paquetes.png` — capturadas localmente (Docker + SQL Server + .NET + Vite), datos del seed real del proyecto.
-- `cotizaciones/01-listado.png`, `02-detalle-cotizacion.png`, `03-nueva-cotizacion.png` — capturadas localmente (Docker Compose), datos de ejemplo ya existentes en la BD (cliente ficticio "Marta Quispe Huamán").
+- `cotizaciones/01-listado.png`, `02-detalle-cotizacion.png`, `03-nueva-cotizacion.png`, `04-pdf.png` — capturadas localmente (Docker Compose), datos de ejemplo ya existentes en la BD (cliente ficticio "Marta Quispe Huamán"). La 4ta (`04-pdf.png`, agregada 2026-12-27) muestra el PDF detallado generado por el propio sistema — el diferencial real del proyecto (brief: "genera el PDF para el cliente").
 - `ganamas/01-registro-venta.png`, `02-resumen.png`, `03-productos.png` — capturadas localmente (Docker, DB Neon del propio repo), datos del seed demo del proyecto. **Importante:** la pantalla de inicio (`/`) de Ganamás tiene un mensaje personal de Alfredo a su hermana — nunca capturar ni mostrar esa vista en el portafolio.
 
 ## Idioma / i18n
