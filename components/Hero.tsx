@@ -11,6 +11,7 @@ export function Hero() {
 
   useGSAP(
     () => {
+      document.documentElement.classList.remove("js-hero-pending");
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tl = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.3 } });
