@@ -35,6 +35,15 @@ Página web personal, de una sola vista (one-page), que sirva como portafolio pa
    - Landing pages y tiendas simples con Next.js
 4. **Contacto** — botones directos: email (`alfredont1088@gmail.com`), WhatsApp (`+51 943 391 168`, link `wa.me/51943391168`), LinkedIn (`https://www.linkedin.com/in/alfredo-navarro-tejeda/`). Decisión explícita del usuario: sí exponer el número de WhatsApp aquí (distinto de la regla de "no teléfono" que aplica solo al perfil de LinkedIn).
 
+## Imágenes de proyectos
+
+Capturas reales ya tomadas y guardadas en `public/images/projects/<slug>/` (ver convención de nombres abajo). Guru Tech Store no lleva foto (confidencial). Cada proyecto tiene 3 capturas; la card usa la primera como imagen principal, las otras 2 quedan disponibles para una galería/lightbox si se implementa (no obligatorio para la v1).
+
+- `techstore/01-catalogo.png`, `02-producto.png`, `03-carrito.png` — capturadas del sitio en vivo, sesión de visitante (sin cuenta logueada).
+- `smashzone/01-hero.png`, `02-camaras.png`, `03-paquetes.png` — capturadas localmente (Docker + SQL Server + .NET + Vite), datos del seed real del proyecto.
+- `cotizaciones/01-listado.png`, `02-detalle-cotizacion.png`, `03-nueva-cotizacion.png` — capturadas localmente (Docker Compose), datos de ejemplo ya existentes en la BD (cliente ficticio "Marta Quispe Huamán").
+- `ganamas/01-registro-venta.png`, `02-resumen.png`, `03-productos.png` — capturadas localmente (Docker, DB Neon del propio repo), datos del seed demo del proyecto. **Importante:** la pantalla de inicio (`/`) de Ganamás tiene un mensaje personal de Alfredo a su hermana — nunca capturar ni mostrar esa vista en el portafolio.
+
 ## Idioma / i18n
 
 Sin librería de i18n externa (next-intl, etc. serían overkill para 4 secciones). Un objeto de diccionario simple (`es` / `en`) + un toggle de estado en el cliente que cambia el idioma mostrado. Todo el contenido (proyectos, servicios, hero) existe en ambos idiomas, traducido a partir del contenido ya aprobado en español.
@@ -45,14 +54,24 @@ Minimalista / editorial: mucho espacio en blanco, tipografía con contraste fuer
 
 ## Animación e interacción
 
-Revisado con `emil-design-eng` (filosofía de design engineering de Emil Kowalski). Reglas concretas, no solo "MOTION_INTENSITY: 5" abstracto:
+Revisado con `emil-design-eng`, `find-animation-opportunities`, `ui-ux-pro-max` y, para la implementación en sí, el stack de skills `gsap-*` (instalado 2026-12-26 vía `npx skills add https://github.com/greensock/gsap-skills`, escaneo de seguridad limpio). Motor de animación: **GSAP únicamente** — nunca mezclar con Framer Motion/Motion en el mismo árbol (regla de `design-taste-frontend`). Todo lo trivial se queda en CSS puro, sin JS.
 
-- **Entrada de las cards de Proyectos**: fade + `translateY(8-12px)`, stagger de 30-80ms entre cards, disparado por `IntersectionObserver` (o `whileInView` de Motion) con `{ once: true }` — nunca `window.addEventListener('scroll')`.
-- **Botones de contacto (email, WhatsApp, LinkedIn) y CTAs**: `transform: scale(0.97)` en `:active`, transición solo sobre `transform`/`opacity`, 150-200ms, `ease-out`. Son las acciones de conversión de la página — deben sentirse respondidas al toque.
-- **Toggle de idioma ES/EN**: crossfade de texto (~150-200ms, `ease-out`), nunca swap instantáneo. Cuidado con el largo distinto del texto en cada idioma — reservar espacio o animar altura para evitar salto brusco de layout.
-- **Hover en cards de proyecto**: elevación sutil de sombra, pero SOLO detrás de `@media (hover: hover) and (pointer: fine)` — evita hover "pegado" en celular/touch.
-- **`prefers-reduced-motion`**: bajo esa preferencia, cero animación de movimiento (nada de `translateY` ni stagger) — solo transición de opacidad si acaso. Explícito acá, no asumido solo porque `design-taste-frontend` ya lo menciona en general.
-- Duración máxima de cualquier animación de UI: 300ms (excepto el scroll suave al hacer clic en "Ver proyectos" desde el hero, que puede ser más largo al ser una transición de navegación, no una micro-interacción).
+**Con GSAP (los únicos 2 momentos que lo justifican):**
+- **Entrada del Hero, una sola vez al cargar**: `gsap.timeline()` vía `useGSAP` (hook de `@gsap/react`), secuencia nombre → título → CTAs, ~0.5-0.6s total, `ease-out`. Frecuencia "rara/primera vez" — el único lugar donde se permite gastar presupuesto de deleite.
+- **Entrada de las cards de Proyectos al hacer scroll**: `ScrollTrigger.batch()` (alternativa recomendada por la propia skill de ScrollTrigger a `IntersectionObserver`), fade + `translateY(8-12px)`, stagger ~0.04s entre cards, `once: true`. Nunca `window.addEventListener('scroll')`. `gsap.registerPlugin(ScrollTrigger)` una sola vez; todo dentro de `useGSAP` con `scope` y cleanup automático; nunca ejecutar GSAP/ScrollTrigger durante SSR (solo cliente, coherente con export estático).
+
+**Solo CSS, sin GSAP (trivial, no necesita JS):**
+- **Botones de contacto (email, WhatsApp, LinkedIn), "Pídeme una demo" y CTAs**: `transform: scale(0.97)` en `:active`, transición solo sobre `transform`/`opacity`, 150-200ms, `ease-out`.
+- **Hover en cards de proyecto**: elevación sutil de sombra, SOLO detrás de `@media (hover: hover) and (pointer: fine)`.
+- **Hover en íconos de contacto**: shift de opacidad/color, 150ms `ease`, mismo gate de hover que arriba. Distinto momento del `:active` (hover=aviso, active=confirmación).
+- **Toggle de idioma ES/EN**: crossfade de texto (~150-200ms, `ease-out`), nunca swap instantáneo; `min-height` reservado para evitar salto de layout por el largo distinto del texto en cada idioma.
+
+**Transversal:**
+- **`prefers-reduced-motion`**: cero animación de movimiento (nada de `translateY`, timeline ni stagger) bajo esa preferencia — solo opacidad si acaso.
+- **Accesibilidad (de `ui-ux-pro-max`)**: foco visible (`focus:ring`) en todo elemento interactivo; touch targets mínimo 44×44px con 8px de espacio entre botones adyacentes (fila de contacto).
+- Duración máxima de cualquier animación de UI: 300ms (excepto el scroll suave al hacer clic en "Ver proyectos", transición de navegación, no micro-interacción).
+
+**Explícitamente descartado** (de las rondas de revisión con `design-taste-frontend-v1`, `gpt-taste`, `stitch-design-taste`, `find-animation-opportunities`): sin pin/scrub de ScrollTrigger, sin scroll horizontal, sin marquee, sin loops infinitos/perpetuos en ningún card o botón, sin parallax de fondo, sin magnetic buttons, sin bounce en el toggle de idioma.
 
 ## Fuera de alcance explícito
 
