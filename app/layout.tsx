@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Newsreader, Geist, Geist_Mono } from "next/font/google";
+import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -27,7 +28,9 @@ export default function RootLayout({
       lang="es"
       className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="font-sans bg-bg text-text">{children}</body>
+      <body className="font-sans bg-bg text-text">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }
