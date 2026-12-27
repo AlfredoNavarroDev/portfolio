@@ -1,0 +1,53 @@
+# Portfolio personal de Alfredo Navarro Tejeda — Diseño
+
+## Objetivo
+
+Página web personal, de una sola vista (one-page), que sirva como portafolio para compartir con clientes potenciales de freelance (Fiverr, Workana, Upwork) y reclutadores. Es el link que reemplaza "mándame mi CV" por "mira mi trabajo".
+
+## Alcance
+
+- Sitio 100% estático, sin backend, sin base de datos, sin formulario de contacto (contacto vía botones directos: email, WhatsApp, LinkedIn).
+- Bilingüe: toggle ES/EN, mismo contenido en ambos idiomas.
+- Cuatro proyectos destacados: TechStore, SmashZone, Cotizador, Ganamás (los mismos que ya están en el CV, para mantener consistencia entre todo el material de búsqueda de empleo/freelance).
+- Fuera de alcance: Guru Tech Store (confidencial, repo dado de baja), Coffee Vibes (no incluido, decisión explícita del usuario), CVProject/AOI (confidencial, nunca mencionar), FreeCell (no público todavía).
+
+## Stack técnico
+
+- **Next.js** (App Router), **TypeScript**, **Tailwind CSS**.
+- Export estático (sin rutas dinámicas, sin API routes — no hacen falta).
+- Deploy: **Vercel**, subdominio gratuito (ej. `alfredo-navarro-portfolio.vercel.app` o similar, a definir en el primer deploy).
+- Repositorio nuevo en GitHub: `AlfredoNavarroDev/portfolio`.
+
+## Estructura de contenido (una sola página, 4 secciones)
+
+1. **Hero** — nombre completo, título profesional ("Desarrollador Backend / Full Stack Jr."), botón de scroll a "Proyectos", botones de contacto directo (email, WhatsApp, LinkedIn).
+2. **Proyectos** — grid de cards, una por proyecto:
+   - TechStore: descripción (ver `LINKEDIN_BRIEF.md` sección 4.4), stack (NestJS, Next.js, PostgreSQL, Stripe, Resend), link a demo en vivo (`https://tech-store-lemon-theta.vercel.app/`) y al repo (`github.com/AlfredoNavarroDev/TechStore`).
+   - SmashZone: descripción (brief sección 4.2), stack (.NET 10, React, SQL Server, Culqi), link al repo (`github.com/AlfredoNavarroDev/smashzone`). Sin demo en vivo.
+   - Cotizador: descripción (brief sección 4.5), stack (Spring Boot, Next.js, PostgreSQL, Docker), link al repo (`github.com/AlfredoNavarroDev/cotizaciones`). Sin demo en vivo.
+   - Ganamás: descripción (brief sección 4.3), stack (NestJS, Next.js, PostgreSQL, Docker, GitHub Actions), link al repo (`github.com/AlfredoNavarroDev/ganamas`). Aclarar que ya no está desplegado (se retiró del hosting).
+3. **Servicios** — lista de 5 servicios ofrecidos (versión traducida del draft ya aprobado para Fiverr/Workana):
+   - Desarrollo de APIs REST y backends (NestJS, Spring Boot, .NET)
+   - Integración de pagos en línea (Stripe, Culqi, Mercado Pago)
+   - Paneles de administración y gestión de negocio
+   - Corrección de bugs y mantenimiento de proyectos existentes
+   - Landing pages y tiendas simples con Next.js
+4. **Contacto** — botones directos: email (`alfredont1088@gmail.com`), WhatsApp (`+51 943 391 168`, link `wa.me/51943391168`), LinkedIn (`https://www.linkedin.com/in/alfredo-navarro-tejeda/`). Decisión explícita del usuario: sí exponer el número de WhatsApp aquí (distinto de la regla de "no teléfono" que aplica solo al perfil de LinkedIn).
+
+## Idioma / i18n
+
+Sin librería de i18n externa (next-intl, etc. serían overkill para 4 secciones). Un objeto de diccionario simple (`es` / `en`) + un toggle de estado en el cliente que cambia el idioma mostrado. Todo el contenido (proyectos, servicios, hero) existe en ambos idiomas, traducido a partir del contenido ya aprobado en español.
+
+## Diseño visual
+
+Minimalista / editorial: mucho espacio en blanco, tipografía con contraste fuerte (un display font + uno de texto), paleta sobria (1-2 colores de acento sobre neutros), sin gradientes pesados ni sombras decorativas. Se sigue la guía de diseño de interfaces (`frontend-design` / `web-design-guidelines`) al implementar.
+
+## Fuera de alcance explícito
+
+- No analytics, no CMS, no panel de administración de contenido (el contenido se edita directamente en el código).
+- No formulario de contacto ni envío de correos (decisión explícita: solo botones directos).
+- No testing automatizado más allá de verificación visual manual — es un sitio estático de contenido, no lógica de negocio.
+
+## Pendiente de confirmar durante la implementación
+
+- Nombre exacto del subdominio de Vercel (se asigna automáticamente al primer deploy, basado en el nombre del repo `portfolio`).
