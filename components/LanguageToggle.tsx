@@ -9,7 +9,7 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label="Language"
-      className="inline-flex items-center gap-1 rounded-pill border border-border bg-surface p-1"
+      className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface p-1"
     >
       <button
         type="button"
