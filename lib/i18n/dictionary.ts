@@ -2,7 +2,7 @@ import type { Dictionary, Locale } from "./types";
 
 const es: Dictionary = {
   meta: {
-    title: "Alfredo Navarro Tejeda — Desarrollador Backend / Full Stack Jr.",
+    title: "Alfredo Navarro Tejeda, Desarrollador Backend / Full Stack Jr.",
     description:
       "Portafolio de Alfredo Navarro Tejeda: proyectos reales en NestJS, Next.js, TypeScript y PostgreSQL. Disponible para freelance y prácticas profesionales.",
   },
@@ -108,7 +108,7 @@ const es: Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Alfredo Navarro Tejeda — Backend / Full Stack Jr. Developer",
+    title: "Alfredo Navarro Tejeda, Backend / Full Stack Jr. Developer",
     description:
       "Alfredo Navarro Tejeda's portfolio: real projects built with NestJS, Next.js, TypeScript and PostgreSQL. Available for freelance work and internships.",
   },
