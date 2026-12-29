@@ -28,7 +28,7 @@ const es: Dictionary = {
       slug: "guru-tech-store",
       name: "Guru Tech Store",
       description:
-        "Sistema web para una tienda de tecnología con varias sedes: controla las ventas, las reparaciones y el stock de cada local, y responde consultas de clientes con un asistente de chat. Cada persona (dueño, administrador, vendedor, técnico y abastecedor) ve solo lo que le corresponde. Me encargué de todo el desarrollo técnico.",
+        "Sistema web para los empleados de una tienda de tecnología con varias sedes: controla las ventas, las reparaciones y el stock de cada local, e incluye un asistente de chat interno para consultar datos del negocio. Cada persona (dueño, administrador, vendedor, técnico y abastecedor) ve solo lo que le corresponde. Lideré y planifiqué el proyecto, de dos integrantes, y desarrollé el sistema; mi compañero apoyó en el código y sobre todo en la documentación.",
       stack: ["NestJS", "Next.js", "PostgreSQL", "OpenAI"],
       images: [],
       isPrivate: true,
@@ -134,7 +134,7 @@ const en: Dictionary = {
       slug: "guru-tech-store",
       name: "Guru Tech Store",
       description:
-        "Web system for a multi-branch tech store: manages sales, repairs and stock per location, and answers customer questions with a chat assistant. Each role (owner, admin, salesperson, technician, supplier) sees only what applies to them. I handled all the technical development.",
+        "Web system for the staff of a multi-branch tech store: manages sales, repairs and stock per location, and includes an internal chat assistant to query business data. Each role (owner, admin, salesperson, technician, supplier) sees only what applies to them. I led and planned this two-person project and developed the system; my teammate helped with the code and mostly with the documentation.",
       stack: ["NestJS", "Next.js", "PostgreSQL", "OpenAI"],
       images: [],
       isPrivate: true,
