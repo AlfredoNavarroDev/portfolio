@@ -34,6 +34,21 @@ const es: Dictionary = {
       isPrivate: true,
     },
     {
+      slug: "coffee-vibes",
+      name: "Coffee Vibes",
+      description:
+        "Tienda en línea para una cafetería: catálogo, direcciones, pedidos, pagos con Mercado Pago (modo prueba) y panel de administración. Desarrollé todo el backend en Spring Boot; el frontend viene de un proyecto en equipo y lo adapté. Tiene CI con GitHub Actions y demo en línea.",
+      stack: ["Spring Boot", "Java", "PostgreSQL", "Next.js", "Mercado Pago", "GitHub Actions"],
+      images: [
+        { src: "/images/projects/coffee-vibes/1-catalogo.png", alt: "Catálogo de Coffee Vibes" },
+        { src: "/images/projects/coffee-vibes/2-producto.png", alt: "Detalle de un producto en Coffee Vibes" },
+        { src: "/images/projects/coffee-vibes/3-checkout.png", alt: "Confirmación de pedido en Coffee Vibes" },
+        { src: "/images/projects/coffee-vibes/4-pedido.png", alt: "Seguimiento de un pedido en Coffee Vibes" },
+      ],
+      demoUrl: "https://coffee-vibes-spring-boot.vercel.app",
+      repoUrl: "https://github.com/AlfredoNavarroDev/coffee-vibes-spring-boot",
+    },
+    {
       slug: "techstore",
       name: "TechStore",
       description:
@@ -138,6 +153,21 @@ const en: Dictionary = {
       stack: ["NestJS", "Next.js", "PostgreSQL", "OpenAI"],
       images: [],
       isPrivate: true,
+    },
+    {
+      slug: "coffee-vibes",
+      name: "Coffee Vibes",
+      description:
+        "Online store for a coffee shop: catalog, addresses, orders, Mercado Pago payments (test mode) and an admin panel. I built the whole Spring Boot backend; the frontend comes from a team project and I adapted it. It has CI with GitHub Actions and a live demo.",
+      stack: ["Spring Boot", "Java", "PostgreSQL", "Next.js", "Mercado Pago", "GitHub Actions"],
+      images: [
+        { src: "/images/projects/coffee-vibes/1-catalogo.png", alt: "Coffee Vibes catalog" },
+        { src: "/images/projects/coffee-vibes/2-producto.png", alt: "Coffee Vibes product detail" },
+        { src: "/images/projects/coffee-vibes/3-checkout.png", alt: "Coffee Vibes order confirmation" },
+        { src: "/images/projects/coffee-vibes/4-pedido.png", alt: "Coffee Vibes order tracking" },
+      ],
+      demoUrl: "https://coffee-vibes-spring-boot.vercel.app",
+      repoUrl: "https://github.com/AlfredoNavarroDev/coffee-vibes-spring-boot",
     },
     {
       slug: "techstore",
